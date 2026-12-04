@@ -353,3 +353,49 @@ body.has-preview-bar {
     color: var(--muted-2);
     width: 12rem;
 }
+
+/* Tag picker (tag-picker.js); base .tag-select styles come from blog.css */
+.edit-meta .tag-select {
+    min-width: 16rem;
+}
+
+.edit-meta .tag-select__control {
+    gap: 0.3rem;
+    padding: 0.2rem 0.5rem;
+}
+
+.edit-meta .tag-select__control input {
+    width: auto;
+    flex: 1;
+    min-width: 5rem;
+    font-size: 0.875rem;
+}
+
+.edit-meta .tag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    background: var(--border);
+    color: var(--fg);
+}
+
+.edit-meta .tag-badge__remove {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: 0.85rem;
+    line-height: 1;
+    color: var(--muted);
+}
+
+.edit-meta .tag-badge__remove:hover {
+    color: #c00;
+}
+
+.edit-meta .tag-select__item--active {
+    background: var(--border);
+}

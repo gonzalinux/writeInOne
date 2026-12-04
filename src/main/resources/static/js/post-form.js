@@ -15,7 +15,7 @@ const backLink = document.getElementById('backLink');
 const cancelLink = document.getElementById('cancelLink');
 const slugInput = document.getElementById('slug');
 const coverInput = document.getElementById('coverUrl');
-const tagsInput = document.getElementById('tags');
+const tagPicker = createTagPicker(document.getElementById('tags'), {siteId});
 
 if (backLink) backLink.href = `/admin/sites/${siteId}/posts`;
 if (cancelLink) cancelLink.href = `/admin/sites/${siteId}/posts`;
@@ -143,7 +143,7 @@ function buildBody() {
     }
   });
 
-  const tags = postId ? tagsInput.value.split(',').map(t => t.trim()).filter(Boolean) : [];
+  const tags = postId ? tagPicker.getTags() : [];
   const coverUrl = postId ? (coverInput.value.trim() || null) : null;
   return {coverUrl, translations, tags};
 }
@@ -205,7 +205,7 @@ async function loadPost() {
 
   if (post) {
     coverInput.value = post.coverUrl || '';
-    tagsInput.value = (data.tags || []).map(t => t.name).join(', ');
+    tagPicker.setTags((data.tags || []).map(t => t.name));
 
     const isPublished = post.status === 'PUBLISHED';
     const isScheduled = post.status === 'SCHEDULED';

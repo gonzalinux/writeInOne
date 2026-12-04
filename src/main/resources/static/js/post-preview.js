@@ -168,12 +168,20 @@ bodyEditor.addEventListener('input', () => {
 btnEditMode.addEventListener('click', autoGrow);
 
 // ── Unsaved indicator ─────────────────────────────────────
-const editInputs = document.querySelectorAll('#edit-section .edit-input');
-editInputs.forEach(el => el.addEventListener('input', () => {
+function markUnsaved() {
   unsavedBadge.hidden = false;
   window.onbeforeunload = () => true;
   if (!previewSection.hidden) syncPreview();
-}));
+}
+
+const editInputs = document.querySelectorAll('#edit-section .edit-input');
+editInputs.forEach(el => el.addEventListener('input', markUnsaved));
+
+const tagPicker = createTagPicker(document.getElementById('edit-tags'), {
+  siteId,
+  initial: window.PREVIEW_TAGS || [],
+  onChange: markUnsaved,
+});
 
 // ── Save ──────────────────────────────────────────────────
 btnSave.addEventListener('click', async () => {
@@ -183,8 +191,7 @@ btnSave.addEventListener('click', async () => {
   const excerpt = document.getElementById('edit-excerpt').value;
   const slug = document.getElementById('edit-slug').value;
   const coverUrl = document.getElementById('edit-cover').value.trim() || null;
-  const tagsRaw = document.getElementById('edit-tags').value;
-  const tags = tagsRaw.split(',').map(t => t.trim()).filter(Boolean);
+  const tags = tagPicker.getTags();
 
   const payload = {
     coverUrl,

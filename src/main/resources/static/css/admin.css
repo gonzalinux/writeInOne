@@ -912,6 +912,25 @@ tr:last-child td {
     color: #999;
 }
 
+.tag-select__item--active {
+    background: #f0f0f0;
+}
+
+/* Tag picker used as a form field in the post editor (tag-picker.js) — sized like the other inputs */
+.field-row .tag-select__control {
+    padding: 0.45rem 0.6rem;
+    min-height: 2.75rem;
+}
+
+.field-row .tag-select__control:focus-within {
+    border-color: #1a1a1a;
+}
+
+.field-row .tag-select__control input {
+    width: auto;
+    font-size: 1rem;
+}
+
 /* ── Table pagination ── */
 .table-pagination {
     display: flex;

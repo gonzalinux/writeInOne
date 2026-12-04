@@ -175,9 +175,8 @@
                             <input id="edit-slug" type="text" class="edit-input" th:value="${selectedVersion.slug}"/>
                         </span>
           <span class="edit-meta__field">
-                            <span class="edit-meta__label">Tags</span>
-                            <input id="edit-tags" type="text" class="edit-input"
-                                   th:value="${#strings.listJoin(tags.![name], ', ')}"/>
+                            <span class="edit-meta__label" id="edit-tags-label">Tags</span>
+                            <span id="edit-tags" aria-labelledby="edit-tags-label"></span>
                         </span>
           <span class="edit-meta__field">
                             <span class="edit-meta__label">Cover URL</span>
@@ -222,7 +221,11 @@
   }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script th:inline="javascript">
+  window.PREVIEW_TAGS = /*[[${tags.![name]}]]*/ [];
+</script>
 <script th:src="${prefix} + '/js/api.js'" defer></script>
+<script th:src="${prefix} + '/js/tag-picker.js'" defer></script>
 <script th:src="${prefix} + '/js/post-preview.js'" defer></script>
 </body>
 </html>
