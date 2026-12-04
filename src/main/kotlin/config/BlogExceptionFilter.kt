@@ -13,11 +13,15 @@ import org.springframework.web.reactive.function.server.HandlerFunction
 import org.springframework.web.reactive.function.server.ServerRequest
 import org.springframework.web.reactive.function.server.ServerResponse
 import reactor.core.publisher.Mono
+import com.gonzalinux.blogs.BlogStrings
+import java.util.Locale
 
 private val logger = KotlinLogging.logger {}
 
 @Component
-class BlogExceptionFilter : HandlerFilterFunction<ServerResponse, ServerResponse> {
+class BlogExceptionFilter(
+    private val blogStrings: BlogStrings,
+) : HandlerFilterFunction<ServerResponse, ServerResponse> {
 
     override fun filter(request: ServerRequest, next: HandlerFunction<ServerResponse>): Mono<ServerResponse> =
         next.handle(request)
@@ -45,6 +49,8 @@ class BlogExceptionFilter : HandlerFilterFunction<ServerResponse, ServerResponse
                         "blog-not-found", mapOf(
                             "site" to site,
                             "lang" to lang,
+                            "t" to blogStrings.forLang(lang),
+                            "locale" to Locale.forLanguageTag(lang),
                             "prefix" to prefix,
                             "langConfig" to site.config.forLang(lang),
                         )

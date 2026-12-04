@@ -44,14 +44,15 @@
 <main class="container">
   <article>
     <header class="post-header">
-      <a class="post-header__back" th:href="${prefix} + '/' + ${lang}">← All posts</a>
+      <a class="post-header__back" th:href="${prefix} + '/' + ${lang}"
+         th:text="${t['allPosts']}">← All posts</a>
 
       <div class="post-header__meta">
         <time th:datetime="${post.publishedAt}"
-              th:text="${#temporals.format(post.publishedAt, 'MMM d, yyyy')}">Jan 1, 2025
+              th:text="${#temporals.format(post.publishedAt, t['datePattern'], locale)}">Jan 1, 2025
         </time>
         <span class="post-header__reading-time"
-              th:text="${readingMinutes} + (${lang == 'es'} ? ' min de lectura' : ' min read')">3 min read</span>
+              th:text="${readingMinutes} + ' ' + ${t['minRead']}">3 min read</span>
       </div>
 
       <h1 class="post-header__title" th:text="${translation.title}">Post Title</h1>
@@ -74,7 +75,7 @@
     </header>
 
     <details class="toc" th:if="${!toc.isEmpty()}">
-      <summary th:text="${lang == 'es'} ? 'Contenido' : 'Contents'">Contents</summary>
+      <summary th:text="${t['contents']}">Contents</summary>
       <ol>
         <li th:each="entry : ${toc}" th:classappend="${entry.level == 3} ? 'toc__sub'">
           <a th:href="'#' + ${entry.id}" th:text="${entry.text}">Heading</a>
@@ -90,7 +91,7 @@
             th:with="postUrl=${'https://' + site.domain + prefix + '/' + lang + '/articles/' + translation.slug},
                      encUrl=${#uris.escapeQueryParam(postUrl)},
                      encText=${#uris.escapeQueryParam(translation.title)}">
-      <span class="share__label" th:text="${lang == 'es'} ? 'Compartir' : 'Share'">Share</span>
+      <span class="share__label" th:text="${t['share']}">Share</span>
       <a class="share__link share__link--x" target="_blank" rel="noopener noreferrer"
          th:href="'https://x.com/intent/post?url=' + ${encUrl} + '&text=' + ${encText}">X</a>
       <a class="share__link share__link--bluesky" target="_blank" rel="noopener noreferrer"
@@ -100,13 +101,13 @@
       <a class="share__link share__link--facebook" target="_blank" rel="noopener noreferrer"
          th:href="'https://www.facebook.com/sharer/sharer.php?u=' + ${encUrl}">Facebook</a>
       <button type="button" class="share__link share__link--copy" th:data-url="${postUrl}"
-              th:data-done="${lang == 'es'} ? '¡Copiado!' : 'Copied!'"
-              th:text="${lang == 'es'} ? 'Copiar enlace' : 'Copy link'">Copy link
+              th:data-done="${t['copied']}"
+              th:text="${t['copyLink']}">Copy link
       </button>
       <!-- Shown by script only where the Web Share API exists (mostly mobile) -->
       <button type="button" class="share__link share__link--native" hidden th:data-url="${postUrl}"
               th:data-title="${translation.title}"
-              th:text="${lang == 'es'} ? 'Más…' : 'More…'">More…
+              th:text="${t['more']}">More…
       </button>
     </footer>
   </article>
@@ -168,13 +169,13 @@
 
     const btn = document.createElement('button');
     btn.className = 'copy-btn';
-    btn.textContent = 'Copy';
+    btn.textContent = BLOG_T.copy;
     btn.addEventListener('click', () => {
       navigator.clipboard.writeText(pre.querySelector('code').innerText).then(() => {
-        btn.textContent = 'Copied!';
+        btn.textContent = BLOG_T.copied;
         btn.classList.add('copied');
         setTimeout(() => {
-          btn.textContent = 'Copy';
+          btn.textContent = BLOG_T.copy;
           btn.classList.remove('copied');
         }, 2000);
       });

@@ -17,6 +17,7 @@
   <script th:inline="javascript">
     window.SITE_THEMES = /*[[${site.availableThemes}]]*/['LIGHT'];
     window.SITE_PREFIX = /*[[${prefix}]]*/ '';
+    window.BLOG_T = /*[[${t}]]*/ {};
   </script>
   <!-- Theme script — sync (no defer) so html.dark class is set before first paint -->
   <script th:src="${prefix} + '/js/theme.js'"></script>
@@ -70,7 +71,8 @@
             </th:block>
           </div>
           <a th:href="${prefix} + '/' + ${lang} + '/rss.xml'"
-             class="rss-btn" aria-label="RSS feed" title="RSS feed">
+             class="rss-btn" aria-label="RSS feed" title="RSS feed"
+             th:aria-label="${t['rssFeed']}" th:title="${t['rssFeed']}">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"
                  aria-hidden="true">
               <circle cx="6.18" cy="17.82" r="2.18"/>
@@ -80,7 +82,8 @@
           </a>
           <button th:if="${#lists.contains(site.availableThemes, T(com.gonzalinux.domain.site.Theme).LIGHT)
                                  and #lists.contains(site.availableThemes, T(com.gonzalinux.domain.site.Theme).DARK)}"
-                  id="themeBtn" class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+                  id="themeBtn" class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme"
+                  th:aria-label="${t['toggleTheme']}">
             <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                  aria-hidden="true">
@@ -114,7 +117,8 @@
       <p th:if="${langConfig == null or langConfig.footer.isEmpty()}"
          th:text="'© ' + ${site.name}">© Site</p>
       <p th:if="${site.config.showBranding}" class="site-branding">
-        Blog created with <a href="https://writeinone.com" target="_blank" rel="noopener">WriteInOne</a>
+        <span th:text="${t['createdWith']}">Blog created with</span>
+        <a href="https://writeinone.com" target="_blank" rel="noopener">WriteInOne</a>
       </p>
     </div>
   </footer>

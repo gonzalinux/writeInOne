@@ -1,6 +1,7 @@
 package com.gonzalinux.api
 
 import com.gonzalinux.blogs.BlogService
+import com.gonzalinux.blogs.BlogStrings
 import com.gonzalinux.blogs.buildRss
 import com.gonzalinux.blogs.buildSitemap
 import com.gonzalinux.blogs.postJsonLd
@@ -20,12 +21,14 @@ import org.springframework.web.reactive.function.server.ServerResponse
 import org.springframework.web.reactive.function.server.bodyToMono
 import reactor.core.publisher.Mono
 import kotlin.jvm.optionals.getOrNull
+import java.util.Locale
 
 @Component
 class BlogsHandler(
     private val blogService: BlogService,
     private val verifyClient: VerifyClient,
-    private val docsService: DocsService
+    private val docsService: DocsService,
+    private val blogStrings: BlogStrings,
 ) {
 
     fun index(request: ServerRequest): Mono<ServerResponse> =
@@ -55,6 +58,8 @@ class BlogsHandler(
                             "index", mapOf(
                                 "site" to site,
                                 "lang" to lang,
+                                "t" to blogStrings.forLang(lang),
+                                "locale" to Locale.forLanguageTag(lang),
                                 "prefix" to prefix,
                                 "langConfig" to site.config.forLang(lang),
                                 "posts" to result.content,
@@ -104,6 +109,8 @@ class BlogsHandler(
                             mapOf(
                                 "site" to site,
                                 "lang" to lang,
+                                "t" to blogStrings.forLang(lang),
+                                "locale" to Locale.forLanguageTag(lang),
                                 "prefix" to prefix,
                                 "langConfig" to site.config.forLang(lang),
                                 "post" to detail.post,

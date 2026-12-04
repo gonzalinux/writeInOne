@@ -10,6 +10,8 @@ const sortToggle = document.getElementById('sort-toggle');
 const lang = form.dataset.lang;
 const prefix = window.SITE_PREFIX || '';
 
+const T = window.BLOG_T;
+
 let activeTag = tagInput.value.trim() || null;
 let activeSort = sortInput.value || null;
 
@@ -41,7 +43,7 @@ async function searchTags(query) {
 function renderTagMenu(tags) {
   tagSelectMenu.innerHTML = tags.length
     ? tags.map(tag => `<div class="tag-select__item" data-tag-name="${esc(tag.name)}">${esc(tag.name)}</div>`).join('')
-    : '<div class="tag-select__empty">No matching tags</div>';
+    : `<div class="tag-select__empty">${T.noTags}</div>`;
   tagSelectMenu.hidden = false;
 
   tagSelectMenu.querySelectorAll('[data-tag-name]').forEach(item => {
@@ -89,7 +91,7 @@ function updateSortToggleHref(query) {
   if (activeTag) params.set('tag', activeTag);
   if (query) params.set('search', query);
   sortToggle.href = prefix + '/' + lang + '?' + params;
-  sortToggle.querySelector('span').textContent = activeSort === 'asc' ? '↑ Oldest first' : '↓ Newest first';
+  sortToggle.querySelector('span').textContent = activeSort === 'asc' ? T.oldestFirst : T.newestFirst;
 }
 
 // ── Search / fetch / render ─────────────────────────────────────────────
@@ -118,7 +120,7 @@ function doSearch(query) {
     a.id = 'search-clear';
     a.className = 'search-bar__clear';
     a.href = prefix + '/' + lang;
-    a.textContent = '✕ Clear';
+    a.textContent = T.clear;
     form.appendChild(a);
   }
 
@@ -146,12 +148,12 @@ function formatDate(iso) {
 
 function render(page, query) {
   if (page.content.length === 0) {
-    container.innerHTML = '<p class="empty-state">No posts yet.</p>';
+    container.innerHTML = `<p class="empty-state">${T.noPosts}</p>`;
     return;
   }
 
   const tagFilter = activeTag
-    ? `<p class="filter-label">Filtering by tag: <strong>${esc(activeTag)}</strong></p>`
+    ? `<p class="filter-label">${T.filteringByTag} <strong>${esc(activeTag)}</strong></p>`
     : '';
 
   const items = page.content.map(item => {
@@ -182,10 +184,10 @@ function render(page, query) {
     const tPart = activeTag ? '&tag=' + encodeURIComponent(activeTag) : '';
     const sPart = activeSort ? '&sort=' + encodeURIComponent(activeSort) : '';
     const prev = page.page > 0
-      ? `<a class="pagination__btn" href="${prefix}/${lang}?page=${page.page - 1}${qPart}${tPart}${sPart}">← Newer</a>`
+      ? `<a class="pagination__btn" href="${prefix}/${lang}?page=${page.page - 1}${qPart}${tPart}${sPart}">${T.newer}</a>`
       : '';
     const next = page.page + 1 < page.totalPages
-      ? `<a class="pagination__btn" href="${prefix}/${lang}?page=${page.page + 1}${qPart}${tPart}${sPart}">Older →</a>`
+      ? `<a class="pagination__btn" href="${prefix}/${lang}?page=${page.page + 1}${qPart}${tPart}${sPart}">${T.older}</a>`
       : '';
     pagination = `<nav class="pagination">${prev}<span class="pagination__info">${page.page + 1} / ${page.totalPages}</span>${next}</nav>`;
   }

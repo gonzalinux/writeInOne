@@ -10,9 +10,11 @@
 <main class="container">
   <div class="not-found">
     <p class="not-found__code">404</p>
-    <h1 class="not-found__title">Page not found</h1>
-    <p class="not-found__message">The page you're looking for doesn't exist or has been moved.</p>
-    <a class="not-found__back post-header__back" th:href="${prefix} + '/' + ${lang}">← All posts</a>
+    <h1 class="not-found__title" th:text="${t['notFoundTitle']}">Page not found</h1>
+    <p class="not-found__message" th:text="${t['notFoundMessage']}">
+      The page you're looking for doesn't exist or has been moved.</p>
+    <a class="not-found__back post-header__back" th:href="${prefix} + '/' + ${lang}"
+       th:text="${t['allPosts']}">← All posts</a>
   </div>
 </main>
 

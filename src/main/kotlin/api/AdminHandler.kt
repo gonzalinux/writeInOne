@@ -8,10 +8,13 @@ import org.springframework.stereotype.Component
 import org.springframework.web.reactive.function.server.ServerRequest
 import org.springframework.web.reactive.function.server.ServerResponse
 import reactor.core.publisher.Mono
+import com.gonzalinux.blogs.BlogStrings
+import java.util.Locale
 
 @Component
 class AdminHandler(
     private val blogService: BlogService,
+    private val blogStrings: BlogStrings,
 ) {
 
     fun serve(request: ServerRequest): Mono<ServerResponse> {
@@ -53,6 +56,8 @@ class AdminHandler(
                             mapOf(
                                 "site" to preview.site,
                                 "lang" to lang,
+                                "t" to blogStrings.forLang(lang),
+                                "locale" to Locale.forLanguageTag(lang),
                                 "prefix" to "",
                                 "inlineCss" to true,
                                 "langConfig" to preview.site.config.forLang(lang),
