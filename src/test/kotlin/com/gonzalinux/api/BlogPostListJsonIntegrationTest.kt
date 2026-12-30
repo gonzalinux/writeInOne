@@ -3,6 +3,7 @@ package com.gonzalinux.api
 import com.gonzalinux.api.AuthHandler.Companion.ACCESS_TOKEN_COOKIE
 import com.gonzalinux.client.TestEmailClient
 import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
@@ -217,12 +218,41 @@ class BlogPostListJsonIntegrationTest {
     }
 
     @Test
-    fun `returns landing page when no site matches the host`() {
-        webTestClient.get().uri("/en/posts")
-            .header("X-Site-Host", "nonexistent.example.com")
-            .exchange()
-            .expectStatus().isOk
-            .expectHeader().contentTypeCompatibleWith(MediaType.TEXT_HTML)
+    fun `returns 404 page when no site matches the host`() {
+        for (path in listOf("/", "/en/posts", "/robots.txt")) {
+            webTestClient.get().uri(path)
+                .header("X-Site-Host", "nonexistent.example.com")
+                .exchange()
+                .expectStatus().isNotFound
+                .expectHeader().contentTypeCompatibleWith(MediaType.TEXT_HTML)
+                .expectBody(String::class.java)
+                .value { assertTrue(it!!.contains("Nothing here yet.")) }
+        }
+    }
+
+    @Test
+    fun `robots txt points each host at its own sitemap`() {
+        for (host in listOf(siteDomain, "writeinone.com")) {
+            webTestClient.get().uri("/robots.txt")
+                .header("X-Site-Host", host)
+                .exchange()
+                .expectStatus().isOk
+                .expectHeader().contentTypeCompatibleWith(MediaType.TEXT_PLAIN)
+                .expectBody(String::class.java)
+                .value { assertTrue(it!!.contains("Sitemap: https://$host/sitemap.xml")) }
+        }
+    }
+
+    @Test
+    fun `home domain serves the landing page in English and Spanish`() {
+        for ((path, lang) in listOf("/" to "en", "/en" to "en", "/es" to "es")) {
+            webTestClient.get().uri(path)
+                .header("X-Site-Host", "writeinone.com")
+                .exchange()
+                .expectStatus().isOk
+                .expectBody(String::class.java)
+                .value { assertTrue(it!!.contains("<html lang=\"$lang\">")) }
+        }
     }
 
     // --- helpers ---

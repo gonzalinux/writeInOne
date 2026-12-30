@@ -39,7 +39,9 @@ registerForm.addEventListener('submit', async e => {
     document.getElementById('code').focus();
   } else {
     const data = await res.json().catch(() => ({}));
-    err.textContent = data.message || 'Registration failed';
+    err.textContent = data.error === 'USER_ALREADY_EXISTS'
+      ? ADMIN_T['auth.emailTaken']
+      : data.details || ADMIN_T['auth.registerFailed'];
     err.style.display = 'block';
   }
 });
@@ -62,7 +64,7 @@ otpForm.addEventListener('submit', async e => {
     location.href = redirectTarget();
   } else {
     const data = await res.json().catch(() => ({}));
-    otpErr.textContent = data.message || 'Invalid or expired code';
+    otpErr.textContent = res.status === 400 ? ADMIN_T['auth.invalidCode'] : data.details || ADMIN_T['somethingWrong'];
     otpErr.style.display = 'block';
   }
 });
@@ -77,11 +79,11 @@ document.getElementById('resendBtn').addEventListener('click', async () => {
   });
 
   if (res.ok) {
-    otpErr.textContent = 'A new code has been sent to your email.';
+    otpErr.textContent = ADMIN_T['auth.codeSent'];
     otpErr.style.color = '#2a7d2a';
     otpErr.style.display = 'block';
   } else {
-    otpErr.textContent = 'Could not resend code. Please try again.';
+    otpErr.textContent = ADMIN_T['auth.resendFailed'];
     otpErr.style.color = '#c00';
     otpErr.style.display = 'block';
   }

@@ -68,6 +68,10 @@ with a `<lastmod>` date. Draft and scheduled posts are never included. This is s
 from the platform-level `https://writeinone.com/sitemap.xml`, which only lists
 `writeinone.com` itself.
 
+The blog's `/robots.txt` points crawlers at this sitemap. Crawlers only read `robots.txt`
+from the root of a domain, so a blog mounted under a path (`example.com/blog`) needs its
+sitemap URL added to the main site's own `robots.txt`.
+
 ## RSS feed
 
 ```

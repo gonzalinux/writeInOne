@@ -3,6 +3,7 @@ package com.gonzalinux.api
 import com.gonzalinux.api.AuthHandler.Companion.ACCESS_TOKEN_COOKIE
 import com.gonzalinux.client.TestEmailClient
 import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
@@ -74,6 +75,42 @@ class AdminIntegrationTest {
             .header("X-Site-Host", "someotherblog.com")
             .exchange()
             .expectStatus().isNotFound
+    }
+
+    // ── Language ─────────────────────────────────────────────────────────────
+
+    @Test
+    fun `lang param translates auth pages and is remembered in a cookie`() {
+        for (page in listOf("login", "register")) {
+            webTestClient.get().uri { it.path("/admin/$page").query("lang=es&redirect={r}").build("/admin/x?a=1&b=2") }
+                .exchange()
+                .expectStatus().isOk
+                .expectCookie().valueEquals("lang", "es")
+                .expectBody(String::class.java)
+                .value {
+                    assertTrue(it!!.contains("<html lang=\"es\">"))
+                    assertTrue(it.contains("Correo electrónico"))
+                    assertTrue(it.contains("/admin/$page?lang=en&amp;redirect=%2Fadmin%2Fx%3Fa%3D1%26b%3D2"))
+                }
+
+            webTestClient.get().uri("/admin/$page").cookie("lang", "es")
+                .exchange()
+                .expectCookie().doesNotExist("lang")
+                .expectBody(String::class.java)
+                .value { assertTrue(it!!.contains("Correo electrónico")) }
+        }
+    }
+
+    @Test
+    fun `auth pages default to English and ignore unsupported languages`() {
+        for (uri in listOf("/admin/login", "/admin/login?lang=fr")) {
+            webTestClient.get().uri(uri)
+                .exchange()
+                .expectStatus().isOk
+                .expectCookie().doesNotExist("lang")
+                .expectBody(String::class.java)
+                .value { assertTrue(it!!.contains("<html lang=\"en\">")) }
+        }
     }
 
     // ── Preview route ────────────────────────────────────────────────────────

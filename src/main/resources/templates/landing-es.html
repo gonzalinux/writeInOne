@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <title>WriteInOne - Todos tus blogs, un solo sitio</title>
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://writeinone.com/es"/>
+
+  <!-- Translations: keep in step with landing.html -->
+  <link rel="alternate" hreflang="en" href="https://writeinone.com/"/>
+  <link rel="alternate" hreflang="es" href="https://writeinone.com/es"/>
+  <link rel="alternate" hreflang="x-default" href="https://writeinone.com/"/>
+
+  <!-- Primary meta -->
+  <meta name="description"
+        content="Crea un blog en un subdominio gratuito o en tu propio dominio. Escribe en Markdown, publica en español e inglés, programa entradas y personalízalo con tu CSS."/>
+  <meta name="robots" content="index,follow,max-image-preview:large"/>
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="WriteInOne"/>
+  <meta property="og:locale" content="es_ES"/>
+  <meta property="og:locale:alternate" content="en_US"/>
+  <meta property="og:title" content="WriteInOne - Todos tus blogs, un solo sitio"/>
+  <meta property="og:description"
+        content="Un lugar sencillo para escribir. Conecta un dominio, publica entradas y comparte cualquier cosa con el mundo."/>
+  <meta property="og:url" content="https://writeinone.com/es"/>
+  <meta property="og:image" content="https://writeinone.com/img/og-es.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="WriteInOne: Todos tus blogs, un solo sitio."/>
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image"/>
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://writeinone.com/#organization",
+          "name": "WriteInOne",
+          "url": "https://writeinone.com/",
+          "logo": "https://writeinone.com/img/android-chrome-512x512.png"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://writeinone.com/#website",
+          "name": "WriteInOne",
+          "url": "https://writeinone.com/",
+          "inLanguage": [
+            "en",
+            "es"
+          ],
+          "publisher": {
+            "@id": "https://writeinone.com/#organization"
+          }
+        }
+      ]
+    }
+  </script>
+
+  <link rel="stylesheet" href="/css/landing.css"/>
+</head>
+<body class="landing">
+<nav class="top-nav">
+  <a class="docs-link" href="/" hreflang="en" lang="en">English</a>
+  <a class="docs-link" href="/docs" hreflang="en">Documentación</a>
+</nav>
+
+<a class="logo" href="https://WriteInOne.com">
+  <img src="/img/logoWriteInOneGrey.png" alt="WriteInOne" class="logo__img" width="48" height="48"/>
+  WriteInOne
+</a>
+
+<main>
+  <h1>Todos tus blogs, un solo sitio.</h1>
+  <p>Un lugar sencillo para escribir. Conecta un dominio, publica entradas y comparte cualquier cosa con el mundo.</p>
+
+  <div class="actions">
+    <a class="btn btn-primary" href="/admin/register?lang=es">Empezar</a>
+    <a class="btn btn-secondary" href="/admin/login?lang=es">Iniciar sesión</a>
+  </div>
+
+  <section class="features" aria-labelledby="features-title">
+    <h2 id="features-title">Todo lo que necesitas para tu blog</h2>
+    <div class="features__grid">
+      <article>
+        <h3>Tu dirección</h3>
+        <p>Elige un <a href="/docs/guides/subdomains">subdominio gratuito</a> o sirve el blog desde
+          <a href="/docs/guides/proxy-domains">tu propio dominio</a> con un proxy inverso.</p>
+      </article>
+      <article>
+        <h3>Escritura en Markdown</h3>
+        <p>Escribe en Markdown, previsualiza tus borradores y publica al momento o
+          <a href="/docs/guides/quickstart">prográmalo para más tarde</a>.</p>
+      </article>
+      <article>
+        <h3>Español e inglés</h3>
+        <p>Publica cada entrada en ambos idiomas, con URL, navegación y RSS propios.</p>
+      </article>
+      <article>
+        <h3>Tu diseño</h3>
+        <p>Personaliza cada página con <a href="/docs/guides/theming">tu propio CSS</a>. Incluye temas claro y oscuro.
+        </p>
+      </article>
+      <article>
+        <h3>Listo para buscadores</h3>
+        <p>Las entradas se generan en el servidor, con sitemap, enlaces canónicos y vista previa en redes.</p>
+      </article>
+      <article>
+        <h3>API y agentes de IA</h3>
+        <p>Automatiza tus publicaciones con la <a href="/docs/api/posts">API REST</a> o conecta un agente de IA mediante
+          <a href="/docs/api/mcp">MCP</a>.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a href="https://WriteInOne.com" class="footer__link">
+    <img src="/img/logoWriteInOneGrey.png" alt="WriteInOne" class="footer__img" width="16" height="16"/>
+    WriteInOne
+  </a>
+</footer>
+</body>
+</html>

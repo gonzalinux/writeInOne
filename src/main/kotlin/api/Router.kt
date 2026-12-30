@@ -136,11 +136,13 @@ class Router(
         .filter(jwtAuthFilter)
         .filter(adminExceptionFilter)
 
+    private val onHomeDomain = RequestPredicates.headers { h ->
+        val host = h.firstHeader("X-Site-Host") ?: h.firstHeader("Host") ?: ""
+        subdomainProperties.isHomeDomain(host)
+    }
+
     private fun adminRoutes(): RouterFunction<ServerResponse> = route()
-        .GET("/sitemap.xml", RequestPredicates.headers { h ->
-            val host = h.firstHeader("X-Site-Host") ?: h.firstHeader("Host") ?: ""
-            subdomainProperties.isHomeDomain(host)
-        }, blogsHandler::mainSitemap)
+        .GET("/sitemap.xml", onHomeDomain, blogsHandler::mainSitemap)
         .GET("/admin", adminHandler::serve)
         .GET("/admin/**", adminHandler::serve)
         .build()
@@ -157,6 +159,8 @@ class Router(
         .GET("/", blogsHandler::index)
         .GET("/css/custom.css", blogsHandler::customCss)
         .GET("/sitemap.xml", blogsHandler::sitemap)
+        // The home domain falls through to static/robots.txt.
+        .GET("/robots.txt", onHomeDomain.negate(), blogsHandler::robots)
         .GET("/rss.xml", blogsHandler::rssRoot)
         .GET("/{lang:es|en}", blogsHandler::postList)
         .GET("/{lang:es|en}/rss.xml", blogsHandler::rss)

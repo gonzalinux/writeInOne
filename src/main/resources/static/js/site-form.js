@@ -543,7 +543,7 @@ form.addEventListener('submit', async e => {
     location.href = '/admin';
   } else {
     const data = await res.json().catch(() => ({}));
-    err.textContent = data.message || 'Something went wrong';
+    err.textContent = data.details || 'Something went wrong';
     err.style.display = 'block';
   }
 });

@@ -5,6 +5,7 @@ import com.gonzalinux.common.SiteContextHolder.withSite
 import com.gonzalinux.domain.site.SiteRepository
 import com.gonzalinux.domain.site.SiteStatus
 import mu.KotlinLogging
+import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Component
 import org.springframework.web.reactive.function.server.HandlerFilterFunction
 import org.springframework.web.reactive.function.server.HandlerFunction
@@ -44,10 +45,12 @@ class HostFilter(
                 Mono.defer {
                     if (subdomainProperties.isHomeDomain(domain)) {
                         logger.debug { "Home domain: $domain, showing landing page" }
-                        ServerResponse.ok().render("landing")
+                        val path = request.path()
+                        val spanish = path == "/es" || path.startsWith("/es/")
+                        ServerResponse.ok().render(if (spanish) "landing-es" else "landing")
                     } else {
                         logger.debug { "No site found for domain: $domain, showing home page" }
-                        ServerResponse.ok().render("home", mapOf("prefix" to prefix))
+                        ServerResponse.status(HttpStatus.NOT_FOUND).render("home", mapOf("prefix" to prefix))
                     }
                 }
             )

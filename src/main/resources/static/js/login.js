@@ -47,14 +47,14 @@ loginForm.addEventListener('submit', async e => {
     }, 0);
   } else {
     const data = await res.json().catch(() => ({}));
-    err.textContent = data.message || 'Invalid credentials';
+    err.textContent = res.status === 401 ? ADMIN_T['auth.invalidCredentials'] : data.details || ADMIN_T['somethingWrong'];
     err.style.display = 'block';
   }
 });
 
 document.getElementById('forgotLink').addEventListener('click', e => {
   e.preventDefault();
-  show(forgotForm, 'Reset password');
+  show(forgotForm, ADMIN_T['auth.resetPassword']);
   document.getElementById('forgotEmail').focus();
 });
 
@@ -72,11 +72,11 @@ forgotForm.addEventListener('submit', async e => {
 
   if (res.ok) {
     resetEmailDisplay.textContent = resetEmail;
-    show(resetForm, 'Reset password');
+    show(resetForm, ADMIN_T['auth.resetPassword']);
     document.getElementById('resetCode').focus();
   } else {
     const data = await res.json().catch(() => ({}));
-    forgotErr.textContent = data.message || 'Could not send reset code. Please try again.';
+    forgotErr.textContent = data.details || ADMIN_T['auth.sendCodeFailed'];
     forgotErr.style.display = 'block';
   }
 });
@@ -96,7 +96,7 @@ resetForm.addEventListener('submit', async e => {
   });
 
   if (res.ok) {
-    resetErr.textContent = 'Password reset. Redirecting to log in…';
+    resetErr.textContent = ADMIN_T['auth.passwordReset'];
     resetErr.style.color = '#2a7d2a';
     resetErr.style.display = 'block';
     // Keep the redirect param alive across the bounce back to the plain login form, so a
@@ -106,7 +106,7 @@ resetForm.addEventListener('submit', async e => {
     }, 1500);
   } else {
     const data = await res.json().catch(() => ({}));
-    resetErr.textContent = data.message || 'Invalid or expired code.';
+    resetErr.textContent = res.status === 400 ? ADMIN_T['auth.invalidCode'] : data.details || ADMIN_T['somethingWrong'];
     resetErr.style.color = '#c00';
     resetErr.style.display = 'block';
   }
@@ -122,11 +122,11 @@ document.getElementById('resendResetBtn').addEventListener('click', async () => 
   });
 
   if (res.ok) {
-    resetErr.textContent = 'A new code has been sent to your email.';
+    resetErr.textContent = ADMIN_T['auth.codeSent'];
     resetErr.style.color = '#2a7d2a';
     resetErr.style.display = 'block';
   } else {
-    resetErr.textContent = 'Could not resend code. Please try again.';
+    resetErr.textContent = ADMIN_T['auth.resendFailed'];
     resetErr.style.color = '#c00';
     resetErr.style.display = 'block';
   }
@@ -134,11 +134,11 @@ document.getElementById('resendResetBtn').addEventListener('click', async () => 
 
 document.getElementById('backToLoginBtn').addEventListener('click', () => {
   forgotErr.style.display = 'none';
-  show(loginForm, 'Log in');
+  show(loginForm, ADMIN_T['auth.logIn']);
 });
 
 document.getElementById('backToForgotBtn').addEventListener('click', () => {
   resetErr.style.display = 'none';
-  show(forgotForm, 'Reset password');
+  show(forgotForm, ADMIN_T['auth.resetPassword']);
   document.getElementById('forgotEmail').focus();
 });

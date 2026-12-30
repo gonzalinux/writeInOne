@@ -51,8 +51,8 @@ make watch        # Auto-recompile on changes
 
 ## Frontend
 
-- **Admin UI**: static HTML in `src/main/resources/static/admin/` + JS in `static/js/`, shared `/css/admin.css`. Served
-  by `AdminHandler.serve`, **not** Thymeleaf — `templates/admin/` is empty.
+- **Admin UI**: served by `AdminHandler.serve`, JS in `static/js/`, shared `/css/admin.css`. Moving from static HTML
+  (`static/admin/`) to Thymeleaf (`templates/admin/`, labels only, from `i18n/admin.json`); login and register are done.
 - **Public blog**: Thymeleaf fragments, default `/css/blog.css` + user-provided `stylesUrl` (loaded after, can override)
 - **Never use inline `<style>` blocks** in templates
 

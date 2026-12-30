@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<!-- HEAD fragment for console pages: labels only, page data still comes from the JSON API -->
+<th:block th:fragment="head(title)">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <title th:text="${title}">WriteInOne</title>
+  <link rel="stylesheet" href="/css/admin.css"/>
+  <script th:inline="javascript">
+    window.ADMIN_T = /*[[${t}]]*/ {};
+  </script>
+</th:block>
+
+</html>

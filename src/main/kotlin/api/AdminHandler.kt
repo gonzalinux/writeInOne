@@ -1,28 +1,34 @@
 package com.gonzalinux.api
 
 import com.gonzalinux.blogs.BlogService
+import com.gonzalinux.common.I18nStrings
 import com.gonzalinux.common.RequestContextHolder.getUserId
+import com.gonzalinux.domain.Languages
 import org.springframework.core.io.ClassPathResource
 import org.springframework.http.MediaType
+import org.springframework.http.ResponseCookie
 import org.springframework.stereotype.Component
 import org.springframework.web.reactive.function.server.ServerRequest
 import org.springframework.web.reactive.function.server.ServerResponse
+import org.springframework.web.util.UriUtils
 import reactor.core.publisher.Mono
 import com.gonzalinux.blogs.BlogStrings
+import java.time.Duration
 import java.util.Locale
 
 @Component
 class AdminHandler(
     private val blogService: BlogService,
     private val blogStrings: BlogStrings,
+    private val adminStrings: AdminStrings,
 ) {
 
     fun serve(request: ServerRequest): Mono<ServerResponse> {
         val path = request.path().trimEnd('/')
         val file = when {
             path == "/admin" -> "index.html"
-            path == "/admin/login" -> "login.html"
-            path == "/admin/register" -> "register.html"
+            path == "/admin/login" -> return render(request, "admin/login")
+            path == "/admin/register" -> return render(request, "admin/register")
             path == "/admin/invitations/accept" -> "invitation-accept.html"
             path == "/admin/service-accounts" -> "service-accounts.html"
             path.matches(Regex(".*/service-accounts/[^/]+/sites")) -> "service-account-sites.html"
@@ -37,6 +43,35 @@ class AdminHandler(
         val resource = ClassPathResource("static/admin/$file")
         return ServerResponse.ok().contentType(MediaType.TEXT_HTML).bodyValue(resource)
     }
+
+    /** Fills in the labels only — page data is still fetched by the browser from the JSON API. */
+    private fun render(request: ServerRequest, template: String): Mono<ServerResponse> {
+        val chosen = request.queryParam("lang").orElse(null)?.takeIf(::isSupported)
+        val lang = chosen
+            ?: request.cookies().getFirst(LANG_COOKIE)?.value?.takeIf(::isSupported)
+            ?: I18nStrings.DEFAULT_LANG
+        val t = adminStrings.forLang(lang)
+        val redirect = request.queryParam("redirect")
+            .map { "&redirect=" + UriUtils.encode(it, Charsets.UTF_8) }.orElse("")
+
+        val response = ServerResponse.ok().contentType(MediaType.TEXT_HTML)
+        if (chosen != null) {
+            response.cookie(
+                ResponseCookie.from(LANG_COOKIE).value(chosen)
+                    .path("/").sameSite("Lax").maxAge(Duration.ofDays(365)).build()
+            )
+        }
+        return response.render(
+            template,
+            mapOf(
+                "lang" to lang,
+                "t" to t,
+                "switchLangUrl" to "${request.path()}?lang=${t["otherLang"]}$redirect",
+            )
+        )
+    }
+
+    private fun isSupported(lang: String): Boolean = Languages.entries.any { it.value == lang }
 
     fun preview(request: ServerRequest): Mono<ServerResponse> {
         val lang = request.pathVariable("lang")
@@ -75,4 +110,7 @@ class AdminHandler(
         }
     }
 
+    private companion object {
+        const val LANG_COOKIE = "lang"
+    }
 }

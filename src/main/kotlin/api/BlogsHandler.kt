@@ -2,6 +2,7 @@ package com.gonzalinux.api
 
 import com.gonzalinux.blogs.BlogService
 import com.gonzalinux.blogs.BlogStrings
+import com.gonzalinux.blogs.buildRobots
 import com.gonzalinux.blogs.buildRss
 import com.gonzalinux.blogs.buildSitemap
 import com.gonzalinux.blogs.postJsonLd
@@ -220,6 +221,14 @@ class BlogsHandler(
                 }
         }
 
+    fun robots(request: ServerRequest): Mono<ServerResponse> =
+        Mono.deferContextual { ctx ->
+            val site = ctx.getSite()!!
+            ServerResponse.ok()
+                .contentType(MediaType.TEXT_PLAIN)
+                .bodyValue(buildRobots(site.domain, site.prefix))
+        }
+
     fun mainSitemap(request: ServerRequest): Mono<ServerResponse> {
         val docUrls = docsService.allSlugs().joinToString("\n") { slug ->
             "    <url><loc>https://writeinone.com/docs/$slug</loc></url>"
@@ -227,6 +236,7 @@ class BlogsHandler(
         val xml = """<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url><loc>https://writeinone.com/</loc></url>
+    <url><loc>https://writeinone.com/es</loc></url>
 $docUrls
 </urlset>"""
         return ServerResponse.ok()

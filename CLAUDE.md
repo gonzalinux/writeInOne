@@ -163,10 +163,13 @@ Don't add columns, migrations, or wrapper types beyond what a change actually re
 
 ## Frontend
 
-Admin UI is a **static HTML app** in `src/main/resources/static/admin/`, with its JS in `static/js/`. It is not
-server-rendered: `AdminHandler.serve` maps every `/admin/**` path to one of those files and returns it as a
-`ClassPathResource`; the page then fetches its data from the JSON API through the `api()` helper in `static/js/api.js`.
-`templates/admin/` does not exist — the only Thymeleaf-rendered admin route is the post preview.
+The admin UI is browser-driven: `AdminHandler.serve` maps every `/admin/**` path to a page, and the page fetches its
+data from the JSON API through the `api()` helper in `static/js/api.js`. Page scripts live in `static/js/`.
+
+Pages are being moved from static HTML (`static/admin/`) to Thymeleaf (`templates/admin/`) so they can be translated;
+login and register are done. Those templates render **labels only, never page data**. Labels come from
+`i18n/admin.json` (`en` and `es` must have the same keys, or startup fails) as `${t['auth.logIn']}`, and as
+`ADMIN_T['auth.logIn']` in page scripts. The language comes from `?lang=`, which is remembered in the `lang` cookie.
 
 Public blog uses **Thymeleaf** fragments (`templates/fragments/layout.html`) with a shared default stylesheet (
 `/css/blog.css`).
@@ -179,9 +182,9 @@ Admin pages share `/css/admin.css`. Never use inline `<style>` blocks in templat
 
 ### Adding a new admin page
 
-1. Create the HTML file in `static/admin/`, importing `/css/admin.css` and `/js/api.js`
-2. Add its page script to `static/js/`
-3. Map the URL path to the file in the `when` block of `AdminHandler.serve`
+1. Create the template in `templates/admin/`, using `fragments/admin :: head(title)`, and import `/js/api.js`
+2. Add its labels to both languages in `i18n/admin.json`, and its page script to `static/js/`
+3. Map the URL path to `render(request, "admin/...")` in the `when` block of `AdminHandler.serve`
 
 `/admin/**` is already routed, so no new route is needed unless the page needs its own handler (as `preview` does).
 

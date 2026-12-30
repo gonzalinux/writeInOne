@@ -7,14 +7,24 @@ import java.time.format.DateTimeFormatter
 
 private val SITEMAP_DATE_FMT = DateTimeFormatter.ISO_LOCAL_DATE
 
+private fun siteBaseUrl(domain: String, prefix: String): String {
+    val base = prefix.removePrefix("/").removeSuffix("/")
+    return if (base.isEmpty()) "https://$domain" else "https://$domain/$base"
+}
+
+fun buildRobots(domain: String, prefix: String): String = """User-agent: *
+Allow: /
+
+Sitemap: ${siteBaseUrl(domain, prefix)}/sitemap.xml
+"""
+
 fun buildSitemap(
     domain: String,
     prefix: String,
     languages: List<Languages>,
     entries: List<SitemapEntry>
 ): String {
-    val base = prefix.removePrefix("/").removeSuffix("/")
-    val baseUrl = if (base.isEmpty()) "https://$domain" else "https://$domain/$base"
+    val baseUrl = siteBaseUrl(domain, prefix)
     val defaultLang = languages.firstOrNull()?.value
 
     fun alternates(urls: Map<String, String>): String {

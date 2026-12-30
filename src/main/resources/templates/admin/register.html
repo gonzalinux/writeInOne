@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" th:lang="${lang}">
+<head>
+  <th:block th:replace="~{fragments/admin :: head(${t['auth.registerTitle']})}"/>
+  <script src="/js/register.js" defer></script>
+</head>
+<body class="auth-layout">
+<div class="card">
+  <a class="brand--muted" href="https://WriteInOne.com"><img src="/img/logoWriteInOneGrey.png" alt=""
+                                                             class="brand__img"/>WriteInOne</a>
+  <h1 th:text="${t['auth.createAccount']}">Create account</h1>
+  <form id="registerForm">
+    <div class="field">
+      <label for="displayName" th:text="${t['auth.name']}">Name</label>
+      <input id="displayName" name="displayName" type="text" autocomplete="name" required placeholder="Your name"
+             th:placeholder="${t['auth.namePlaceholder']}"/>
+    </div>
+    <div class="field">
+      <label for="email" th:text="${t['auth.email']}">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required/>
+    </div>
+    <div class="field">
+      <label for="password" th:text="${t['auth.password']}">Password</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" required/>
+      <p class="hint" th:text="${t['auth.passwordHint']}">At least 4 characters</p>
+    </div>
+    <p id="error" style="display:none;color:#c00;font-size:0.875rem;margin-top:0.75rem;"></p>
+    <button class="btn btn--full" type="submit" th:text="${t['auth.createAccount']}">Create account</button>
+    <p class="footer-link"><span th:text="${t['auth.haveAccount']}">Already have an account?</span> <a href="/admin/login" th:text="${t['auth.logIn']}">Log in</a></p>
+  </form>
+
+  <form id="otpForm" style="display:none">
+    <p class="hint" style="margin-bottom:1.25rem"><span th:text="${t['auth.codeSentTo']}">We sent a 6-digit code to</span>
+      <strong id="emailDisplay"></strong>. <span th:text="${t['auth.checkSpam']}">Check your spam folder if you don't see it.</span></p>
+    <div class="field">
+      <label for="code" th:text="${t['auth.code']}">Verification code</label>
+      <input id="code" name="code" type="text" inputmode="numeric" maxlength="6" placeholder="123456" required
+             autocomplete="one-time-code"/>
+    </div>
+    <p id="otpError" style="display:none;color:#c00;font-size:0.875rem;margin-top:0.75rem;"></p>
+    <button class="btn btn--full" type="submit" th:text="${t['auth.verifyEmail']}">Verify email</button>
+    <button type="button" id="resendBtn" class="btn btn--ghost btn--full" style="margin-top:0.5rem" th:text="${t['auth.resendCode']}">Resend code</button>
+    <button type="button" id="backBtn" class="btn btn--ghost btn--full" style="margin-top:0.25rem" th:text="${t['auth.differentEmail']}">Use a different email</button>
+  </form>
+  <p class="footer-link">
+    <a th:href="${switchLangUrl}" th:hreflang="${t['otherLang']}" th:lang="${t['otherLang']}"
+       th:text="${t['switchLang']}">Español</a>
+  </p>
+</div>
+</body>
+</html>
