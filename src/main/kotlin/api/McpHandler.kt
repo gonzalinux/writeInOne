@@ -275,7 +275,16 @@ class McpHandler(
     private fun initializeResult(): Map<String, Any> = mapOf(
         "protocolVersion" to "2025-06-18",
         "serverInfo" to mapOf("name" to "writeinone", "version" to "1.0"),
-        "capabilities" to mapOf("tools" to emptyMap<String, Any>())
+        "capabilities" to mapOf("tools" to emptyMap<String, Any>()),
+        "instructions" to """
+            WriteInOne hosts Markdown blogs in English (en) and Spanish (es).
+            - Start with list_sites to get the siteId and your role.
+            - Workflow: create_draft for new posts, edit for existing ones, then publish.
+            - Write each post in the languages the site's existing posts use.
+            - Reuse tags from list_tags before inventing new ones.
+            - Ask the user before changing anything live: publish, schedule, unpublish, update_site_config, or edit on a published post's coverUrl or a language it doesn't have yet.
+            - Before writing CSS, read get_doc "guides/theming". For anything else, see list_docs.
+        """.trimIndent()
     )
 
     private fun toJsonRpcError(e: Throwable): JsonRpcError = when (e) {

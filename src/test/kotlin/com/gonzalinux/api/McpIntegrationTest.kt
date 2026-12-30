@@ -62,7 +62,7 @@ class McpIntegrationTest {
             .expectBody()
             .jsonPath("$.result.protocolVersion").isEqualTo("2025-06-18")
             .jsonPath("$.result.serverInfo.name").isEqualTo("writeinone")
-
+            .jsonPath("$.result.instructions").isNotEmpty
     }
 
     @Test
