@@ -10,6 +10,7 @@
     "copyForAi": "Copy for AI",
     "copied": "Copied!",
     "group.guides": "Guides",
+    "group.legal": "Legal",
     "group.api": "API"
   },
   "es": {
@@ -23,6 +24,7 @@
     "copyForAi": "Copiar para IA",
     "copied": "¡Copiado!",
     "group.guides": "Guías",
+    "group.legal": "Legal",
     "group.api": "API"
   }
 }

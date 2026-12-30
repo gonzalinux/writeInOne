@@ -25,6 +25,10 @@
       <p class="hint" th:text="${t['auth.passwordHint']}">At least 4 characters</p>
     </div>
     <p id="error" style="display:none;color:#c00;font-size:0.875rem;margin-top:0.75rem;"></p>
+    <p class="hint hint--legal"><span th:text="${t['auth.legalNotice']}">By creating an account you accept the</span>
+      <a href="/docs/en/legal/terms" th:href="'/docs/' + ${lang} + '/legal/terms'" target="_blank" th:text="${t['auth.terms']}">Terms of Service</a>
+      <span th:text="${t['auth.legalAnd']}">and confirm you have read the</span>
+      <a href="/docs/en/legal/privacy" th:href="'/docs/' + ${lang} + '/legal/privacy'" target="_blank" th:text="${t['auth.privacy']}">Privacy Policy</a>.</p>
     <button class="btn btn--full" type="submit" th:text="${t['auth.createAccount']}">Create account</button>
     <p class="footer-link"><span th:text="${t['auth.haveAccount']}">Already have an account?</span> <a href="/admin/login" th:text="${t['auth.logIn']}">Log in</a></p>
   </form>

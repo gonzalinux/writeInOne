@@ -38,6 +38,15 @@
     margin: 0;
 }
 
+.hint.hint--legal {
+    color: #666;
+    margin-top: 1rem;
+}
+
+.hint--legal a {
+    color: #1a1a1a;
+}
+
 .hint--ok {
     color: #155724;
 }

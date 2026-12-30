@@ -84,6 +84,22 @@ class PageDeliveryIntegrationTest {
         }
     }
 
+    @Test
+    fun `landing and register pages link to the legal pages in their own language`() {
+        val pages = mapOf(
+            "/" to "en", "/es" to "es",
+            "/admin/register" to "en", "/admin/register?lang=es" to "es",
+        )
+        for ((path, lang) in pages) {
+            val html = body(path)
+            for (page in listOf("privacy", "terms")) {
+                val url = "/docs/$lang/legal/$page"
+                assertTrue(html.contains("href=\"$url\""), "$path should link to $url")
+                webTestClient.get().uri(url).exchange().expectStatus().isOk
+            }
+        }
+    }
+
     private fun body(path: String): String =
         webTestClient.get().uri(path).exchange()
             .expectStatus().isOk
