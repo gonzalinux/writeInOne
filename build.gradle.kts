@@ -58,9 +58,6 @@ dependencies {
     // Thymeleaf (reactive)
     implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
 
-    // OpenAPI / Swagger
-    implementation("org.springdoc:springdoc-openapi-starter-webflux-ui:2.8.4")
-
     // Logging
     implementation("io.github.microutils:kotlin-logging-jvm:3.0.5")
     implementation("io.micrometer:context-propagation")

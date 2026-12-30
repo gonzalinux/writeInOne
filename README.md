@@ -90,7 +90,7 @@ make down      # stop containers
 
 Default DB credentials: `postgres / secret`, database `writeinone`, port `5433`.
 
-Swagger UI available at `/swagger-ui.html`.
+API docs are served at `/docs`.
 
 ## Running Tests
 

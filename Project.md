@@ -19,7 +19,6 @@ Posts are written in Markdown, stored in a database, and rendered on request.
 - **Spring @Scheduled** — scheduled publishing
 - **Thymeleaf** — server-side HTML rendering for public blog and admin UI
 - **Vanilla JS + CSS** — minimal frontend, no build step, no framework
-- **springdoc-openapi** — Swagger UI
 - **JUnit 5 + MockK + Testcontainers** — testing (note: reactive testing with WebFlux has more friction, use
   `StepVerifier`)
 - **Docker + docker-compose** — local setup
@@ -74,7 +73,7 @@ One account, one or more sites, write posts, publish them.
 ### Dev experience
 
 - `docker-compose.yml` to spin up everything locally
-- Swagger UI at `/swagger-ui.html`
+- API docs at `/docs`
 - Seed script for local dev data
 - GitHub Actions CI on every push
 
