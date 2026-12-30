@@ -47,6 +47,7 @@ class HostFilter(
                         logger.debug { "Home domain: $domain, showing landing page" }
                         val path = request.path()
                         val spanish = path == "/es" || path.startsWith("/es/")
+                        if (spanish) request.setPageLang("es")
                         ServerResponse.ok().render(if (spanish) "landing-es" else "landing")
                     } else {
                         logger.debug { "No site found for domain: $domain, showing home page" }

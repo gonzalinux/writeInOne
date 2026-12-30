@@ -3,6 +3,7 @@ package com.gonzalinux.api
 import com.gonzalinux.common.DocsStrings
 import com.gonzalinux.common.I18nStrings.Companion.DEFAULT_LANG
 import com.gonzalinux.docs.DocsService
+import com.gonzalinux.config.setPageLang
 import com.gonzalinux.domain.Languages
 import org.springframework.http.MediaType
 import org.springframework.stereotype.Component
@@ -41,6 +42,7 @@ class DocsHandler(private val docsService: DocsService, private val docsStrings:
                 .bodyValue(page.rawMarkdown)
         }
 
+        request.setPageLang(lang)
         return ServerResponse.ok().render(
             "docs",
             mapOf(

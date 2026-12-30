@@ -4,6 +4,7 @@ import com.gonzalinux.blogs.BlogService
 import com.gonzalinux.common.AdminStrings
 import com.gonzalinux.common.I18nStrings
 import com.gonzalinux.common.RequestContextHolder.getUserId
+import com.gonzalinux.config.setPageLang
 import com.gonzalinux.domain.Languages
 import org.springframework.core.io.ClassPathResource
 import org.springframework.http.MediaType
@@ -51,6 +52,7 @@ class AdminHandler(
         val lang = chosen
             ?: request.cookies().getFirst(LANG_COOKIE)?.value?.takeIf(::isSupported)
             ?: I18nStrings.DEFAULT_LANG
+        request.setPageLang(lang)
         val t = adminStrings.forLang(lang)
         val redirect = request.queryParam("redirect")
             .map { "&redirect=" + UriUtils.encode(it, Charsets.UTF_8) }.orElse("")
@@ -77,6 +79,7 @@ class AdminHandler(
     fun preview(request: ServerRequest): Mono<ServerResponse> {
         val lang = request.pathVariable("lang")
         val slug = request.pathVariable("slug")
+        request.setPageLang(lang)
         val siteId = request.pathVariable("siteId").toLongOrNull()
             ?: return ServerResponse.badRequest().build()
         val versionId = request.queryParam("versionId").orElse(null)?.toLongOrNull()

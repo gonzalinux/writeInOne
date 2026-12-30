@@ -384,7 +384,7 @@ footer {
     font-size: 2.5rem;
     line-height: 1.2;
     margin-bottom: 0.5rem;
-    font-family: 'Habibi', serif;
+    font-family: 'Habibi', 'Habibi Fallback', serif;
 }
 
 .site-description {
@@ -522,7 +522,7 @@ footer {
     font-size: 2.2rem;
     line-height: 1.25;
     margin-bottom: 0.75rem;
-    font-family: 'Habibi', serif;
+    font-family: 'Habibi', 'Habibi Fallback', serif;
 }
 
 .post-header__excerpt {
@@ -601,7 +601,7 @@ footer {
     margin-top: 2rem;
     margin-bottom: 0.75rem;
     line-height: 1.3;
-    font-family: 'Habibi', serif;
+    font-family: 'Habibi', 'Habibi Fallback', serif;
 }
 
 .post-body p {

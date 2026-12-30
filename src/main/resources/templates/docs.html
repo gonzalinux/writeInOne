@@ -36,7 +36,9 @@
   <script>window.SITE_THEMES = ['LIGHT', 'DARK'];</script>
   <!-- Theme script — sync (no defer) so html.dark class is set before first paint -->
   <script src="/js/theme.js"></script>
+  <link rel="preload" href="/fonts/habibi-latin.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="stylesheet" href="/css/docs.css"/>
+  <th:block th:replace="~{fragments/analytics :: umami}"/>
 </head>
 <body>
 <div class="docs-layout">

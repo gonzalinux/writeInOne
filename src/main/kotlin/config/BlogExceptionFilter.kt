@@ -43,6 +43,7 @@ class BlogExceptionFilter(
             } else {
                 val prefix = ctx.getPrefix()
                 val lang = request.pathVariables()["lang"] ?: site.languages.firstOrNull()?.value ?: "en"
+                request.setPageLang(lang)
                 ServerResponse.status(HttpStatus.NOT_FOUND)
                     .contentType(MediaType.TEXT_HTML)
                     .render(

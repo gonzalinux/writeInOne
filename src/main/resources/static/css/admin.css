@@ -194,7 +194,7 @@ header {
 .brand {
     font-weight: bold;
     font-size: 1rem;
-    font-family: 'Habibi', serif;
+    font-family: 'Habibi', 'Habibi Fallback', serif;
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -208,7 +208,7 @@ header {
     font-weight: bold;
     color: #888;
     margin-bottom: 1.25rem;
-    font-family: 'Habibi', serif;
+    font-family: 'Habibi', 'Habibi Fallback', serif;
     display: flex;
     align-items: center;
     gap: 0.4rem;
@@ -272,7 +272,7 @@ main.main--form {
 
 h1 {
     font-size: 1.5rem;
-    font-family: 'Habibi', serif;
+    font-family: 'Habibi', 'Habibi Fallback', serif;
 }
 
 /* ── Buttons ── */

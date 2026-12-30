@@ -10,6 +10,7 @@ import com.gonzalinux.blogs.siteJsonLd
 import com.gonzalinux.common.RequestContextHolder.getUserId
 import com.gonzalinux.common.SiteContextHolder.getPrefix
 import com.gonzalinux.common.SiteContextHolder.getSite
+import com.gonzalinux.config.setPageLang
 import com.gonzalinux.domain.Languages
 import com.gonzalinux.domain.site.LangConfig
 import com.gonzalinux.domain.site.SiteConfig
@@ -45,6 +46,7 @@ class BlogsHandler(
     }
 
     private fun langPostList(lang: String, request: ServerRequest): Mono<ServerResponse> {
+        request.setPageLang(lang)
         val page = Utils.queryToInt(request.queryParam("page").getOrNull(), default = 0, min = 0)
         val tag = request.queryParam("tag").orElse(null)?.takeIf { it.isNotBlank() }
         val search = request.queryParam("search").orElse(null)?.takeIf { it.isNotBlank() }
@@ -95,6 +97,7 @@ class BlogsHandler(
     }
 
     private fun postLang(lang: String, request: ServerRequest): Mono<ServerResponse> {
+        request.setPageLang(lang)
         val slug = request.pathVariable("slug")
         return Mono.deferContextual { ctx ->
             val site = ctx.getSite()!!
