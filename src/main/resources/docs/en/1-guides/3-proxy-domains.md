@@ -60,5 +60,5 @@ dropping an already-verified site back out — reopen the badge and click
 
 If the domain (or domain+prefix combination) is already claimed by another site, the
 site form shows an error and won't save. There's no reservation window for custom
-domains the way there is for [subdomain labels](/docs/guides/subdomains) — ownership is
+domains the way there is for [subdomain labels](/docs/en/guides/subdomains) — ownership is
 proven by the verification round-trip, not by who claimed it first.

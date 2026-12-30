@@ -1,0 +1,28 @@
+{
+  "en": {
+    "docs": "Docs",
+    "home": "/",
+    "otherLang": "es",
+    "switchLang": "Español",
+    "locale": "en_US",
+    "toggleTheme": "Toggle theme",
+    "viewMarkdown": "View as Markdown",
+    "copyForAi": "Copy for AI",
+    "copied": "Copied!",
+    "group.guides": "Guides",
+    "group.api": "API"
+  },
+  "es": {
+    "docs": "Documentación",
+    "home": "/es",
+    "otherLang": "en",
+    "switchLang": "English",
+    "locale": "es_ES",
+    "toggleTheme": "Cambiar tema",
+    "viewMarkdown": "Ver en Markdown",
+    "copyForAi": "Copiar para IA",
+    "copied": "¡Copiado!",
+    "group.guides": "Guías",
+    "group.api": "API"
+  }
+}

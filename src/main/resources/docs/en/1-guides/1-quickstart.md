@@ -16,8 +16,8 @@ Account
 
 A **site** is a single blog, reachable at a managed subdomain
 (`myblog.writeinone.com`) or your own domain behind a reverse proxy
-(`example.com/blog`) — see [Subdomains](/docs/guides/subdomains) and
-[Your Own Domain](/docs/guides/proxy-domains). A **post** holds one translation per
+(`example.com/blog`) — see [Subdomains](/docs/en/guides/subdomains) and
+[Your Own Domain](/docs/en/guides/proxy-domains). A **post** holds one translation per
 language it's written in, written as Markdown.
 
 ## 1. Create an account
@@ -33,14 +33,14 @@ From the dashboard, click **+ New site**. On the **General** tab:
 - Give it a **Site name**.
 - Under "Where will your blog live?", pick **Free subdomain** and type a label — the
   form checks availability as you type — or **My own domain** if you're hosting behind
-  your own reverse proxy (see [Your Own Domain](/docs/guides/proxy-domains)).
+  your own reverse proxy (see [Your Own Domain](/docs/en/guides/proxy-domains)).
 
 Click **Create site**. A subdomain site is live immediately; a custom domain needs one
 more verification step, explained on its own page.
 
 The **Appearance**, **Languages**, and **Code** tabs let you set a styles URL, enable
 extra languages with their own nav/footer, and inject head/body HTML — none of it
-required to get started. See [Theming](/docs/guides/theming) for the Appearance tab.
+required to get started. See [Theming](/docs/en/guides/theming) for the Appearance tab.
 
 ## 3. Write a post
 
@@ -58,10 +58,10 @@ at your site's URL, e.g. `https://my-blog.writeinone.com/en/articles/hello-world
 
 ## Next steps
 
-- [Subdomains](/docs/guides/subdomains) — the fastest way to get a blog live.
-- [Your Own Domain](/docs/guides/proxy-domains) — host under a domain you control.
-- [Theming](/docs/guides/theming) — restyle a blog with the Style Editor or your own stylesheet.
+- [Subdomains](/docs/en/guides/subdomains) — the fastest way to get a blog live.
+- [Your Own Domain](/docs/en/guides/proxy-domains) — host under a domain you control.
+- [Theming](/docs/en/guides/theming) — restyle a blog with the Style Editor or your own stylesheet.
 - Building an integration instead of clicking through the UI? See the
-  [API reference](/docs/api/authentication) for plain HTTP calls, or the
-  [MCP server](/docs/api/mcp) docs to connect an AI agent (Claude Code, Cursor, etc.)
+  [API reference](/docs/en/api/authentication) for plain HTTP calls, or the
+  [MCP server](/docs/en/api/mcp) docs to connect an AI agent (Claude Code, Cursor, etc.)
   directly.

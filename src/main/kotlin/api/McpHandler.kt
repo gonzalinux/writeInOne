@@ -233,7 +233,7 @@ class McpHandler(
     private fun listDocs(): Mono<Any> =
         Mono.just(
             toolResult(
-                docsService.groups.flatMap { group ->
+                docsService.groups().flatMap { group ->
                     group.pages.map { page ->
                         mapOf(
                             "slug" to page.slug,

@@ -1,7 +1,11 @@
 package com.gonzalinux.docs
 
+import com.gonzalinux.common.I18nStrings.Companion.DEFAULT_LANG
+import com.gonzalinux.domain.Languages
+import com.gonzalinux.utils.Utils
 import com.vladsch.flexmark.html.HtmlRenderer
 import com.vladsch.flexmark.parser.Parser
+import org.jsoup.Jsoup
 import org.springframework.core.io.support.ResourcePatternResolver
 import org.springframework.stereotype.Service
 
@@ -25,16 +29,25 @@ class DocsService(
     private val resourceResolver: ResourcePatternResolver
 ) {
 
-    final val groups: List<DocGroup>
-    private val pagesBySlug: Map<String, DocPage>
+    private val groupsByLang: Map<String, List<DocGroup>>
 
     init {
-        val resources = resourceResolver.getResources("classpath:docs/**/*.md")
+        groupsByLang = Languages.entries.associate { it.value to loadGroups(it.value) }
 
-        val pages = resources
+        val expected = allSlugs().toSet()
+        groupsByLang.keys.forEach { lang ->
+            val slugs = allSlugs(lang).toSet()
+            check(slugs == expected) {
+                "docs: '$lang' pages differ from '$DEFAULT_LANG': ${(slugs - expected) + (expected - slugs)}"
+            }
+        }
+    }
+
+    private fun loadGroups(lang: String): List<DocGroup> =
+        resourceResolver.getResources("classpath:docs/$lang/**/*.md")
             .map { resource ->
                 val relativePath = resource.url.toString()
-                    .substringAfterLast("/docs/")
+                    .substringAfterLast("/docs/$lang/")
                     .removeSuffix(".md")
                 val raw = resource.inputStream.bufferedReader().use { it.readText() }
                 val (groupOrder, group) = splitOrderPrefix(relativePath.substringBefore('/'))
@@ -50,24 +63,30 @@ class DocsService(
                     order = order,
                     title = title,
                     description = extractDescription(raw),
-                    renderedHtml = mdRenderer.render(mdParser.parse(raw)),
+                    renderedHtml = render(raw),
                     rawMarkdown = raw
                 ) to groupOrder
             }
             .sortedWith(compareBy({ it.first.order }, { it.first.title }))
-
-        pagesBySlug = pages.associate { (page, _) -> page.slug to page }
-        groups = pages
             .groupBy { (page, groupOrder) -> Triple(page.group, page.groupLabel, groupOrder) }
             .map { (key, groupPages) -> DocGroup(key.first, key.second, key.third, groupPages.map { it.first }) }
             .sortedWith(compareBy({ it.order }, { it.label }))
+
+    fun groups(lang: String = DEFAULT_LANG): List<DocGroup> = groupsByLang.getValue(lang)
+
+    fun find(slug: String, lang: String = DEFAULT_LANG): DocPage? =
+        groups(lang).flatMap { it.pages }.find { it.slug == slug.trim('/') }
+
+    fun firstSlug(): String? = groups().firstOrNull()?.pages?.firstOrNull()?.slug
+
+    fun allSlugs(lang: String = DEFAULT_LANG): List<String> = groups(lang).flatMap { it.pages }.map { it.slug }
+
+    private fun render(markdown: String): String {
+        val doc = Jsoup.parseBodyFragment(mdRenderer.render(mdParser.parse(markdown)))
+        doc.outputSettings().prettyPrint(false)
+        Utils.addHeadingIds(doc.body())
+        return doc.body().html()
     }
-
-    fun find(slug: String): DocPage? = pagesBySlug[slug.trim('/')]
-
-    fun firstSlug(): String? = groups.firstOrNull()?.pages?.firstOrNull()?.slug
-
-    fun allSlugs(): List<String> = groups.flatMap { it.pages }.map { it.slug }
 
     /**
      * First paragraph after the title heading, used as the page's meta description.

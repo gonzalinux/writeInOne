@@ -1,7 +1,7 @@
 package com.gonzalinux.api
 
 import com.gonzalinux.blogs.BlogService
-import com.gonzalinux.blogs.BlogStrings
+import com.gonzalinux.common.BlogStrings
 import com.gonzalinux.blogs.buildRobots
 import com.gonzalinux.blogs.buildRss
 import com.gonzalinux.blogs.buildSitemap
@@ -10,6 +10,7 @@ import com.gonzalinux.blogs.siteJsonLd
 import com.gonzalinux.common.RequestContextHolder.getUserId
 import com.gonzalinux.common.SiteContextHolder.getPrefix
 import com.gonzalinux.common.SiteContextHolder.getSite
+import com.gonzalinux.domain.Languages
 import com.gonzalinux.domain.site.LangConfig
 import com.gonzalinux.domain.site.SiteConfig
 import com.gonzalinux.domain.site.VerifyClient
@@ -230,9 +231,9 @@ class BlogsHandler(
         }
 
     fun mainSitemap(request: ServerRequest): Mono<ServerResponse> {
-        val docUrls = docsService.allSlugs().joinToString("\n") { slug ->
-            "    <url><loc>https://writeinone.com/docs/$slug</loc></url>"
-        }
+        val docUrls = Languages.entries.flatMap { lang ->
+            docsService.allSlugs(lang.value).map { "    <url><loc>https://writeinone.com/docs/${lang.value}/$it</loc></url>" }
+        }.joinToString("\n")
         val xml = """<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url><loc>https://writeinone.com/</loc></url>

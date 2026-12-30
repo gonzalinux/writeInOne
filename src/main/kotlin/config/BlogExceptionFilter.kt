@@ -13,7 +13,7 @@ import org.springframework.web.reactive.function.server.HandlerFunction
 import org.springframework.web.reactive.function.server.ServerRequest
 import org.springframework.web.reactive.function.server.ServerResponse
 import reactor.core.publisher.Mono
-import com.gonzalinux.blogs.BlogStrings
+import com.gonzalinux.common.BlogStrings
 import java.util.Locale
 
 private val logger = KotlinLogging.logger {}

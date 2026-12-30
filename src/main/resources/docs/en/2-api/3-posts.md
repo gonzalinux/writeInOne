@@ -1,6 +1,6 @@
 # Posts
 
-A post belongs to a [site](/docs/api/sites) and holds one **translation** per language,
+A post belongs to a [site](/docs/en/api/sites) and holds one **translation** per language,
 plus a shared set of tags and publication state. All endpoints below are nested under
 the site: `/sites/{siteId}/posts`, and require the caller to have access to that site.
 
@@ -220,4 +220,4 @@ currently live — `null` until the translation has been published at least once
 | 404    | `POST_VERSION_NOT_FOUND` | version doesn't exist for that translation                                  |
 | 409    | `SLUG_ALREADY_EXISTS` | a translation's slug collides with an existing one in the same site+language |
 
-See [Errors](/docs/api/errors) for the response envelope and the full list of codes.
+See [Errors](/docs/en/api/errors) for the response envelope and the full list of codes.

@@ -175,8 +175,8 @@ Public blog uses **Thymeleaf** fragments (`templates/fragments/layout.html`) wit
 `/css/blog.css`).
 
 The blog stylesheet loads first, then the site's custom `stylesUrl` after it — so user-provided CSS can override any
-class. All overridable selectors are documented in `src/main/resources/docs/1-guides/4-theming.md` (served at
-`/docs/guides/theming`, and fetchable by an MCP client via `get_doc` with slug `guides/theming`).
+class. All overridable selectors are documented in `src/main/resources/docs/en/1-guides/4-theming.md` (served at
+`/docs/en/guides/theming`, and fetchable by an MCP client via `get_doc` with slug `guides/theming`).
 
 Admin pages share `/css/admin.css`. Never use inline `<style>` blocks in templates.
 
@@ -223,9 +223,12 @@ Adding a tool means: args data class → private method → entry in the `callTo
 
 ## Docs system
 
-`DocsService` scans `classpath:docs/**/*.md` at startup. The directory and file **number prefixes only set ordering**
-and are stripped from the slug: `docs/1-guides/4-theming.md` → slug `guides/theming`, served at `/docs/guides/theming`
-and via the MCP `get_doc` tool. Adding a doc is just adding a Markdown file in the right numbered group.
+`DocsService` scans `classpath:docs/{en,es}/**/*.md` at startup. The directory and file **number prefixes only set
+ordering** and are stripped from the slug: `docs/en/1-guides/4-theming.md` → slug `guides/theming`, served at
+`/docs/en/guides/theming` and via the MCP `get_doc` tool (English only). Every page must exist under both languages or
+startup fails, so adding a doc means adding the file to the same numbered group in `docs/en/` and `docs/es/`. Links
+between pages include the language (`/docs/en/...`). Text around the pages (buttons, group names) lives in
+`i18n/docs.json`. The old unprefixed URLs (`/docs/guides/theming`) redirect to English.
 
 ## Observability
 

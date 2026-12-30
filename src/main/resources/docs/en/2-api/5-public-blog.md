@@ -1,14 +1,14 @@
 # Public Blog API
 
-Separate from the [Sites](/docs/api/sites)/[Posts](/docs/api/posts)/[Tags](/docs/api/tags)
+Separate from the [Sites](/docs/en/api/sites)/[Posts](/docs/en/api/posts)/[Tags](/docs/en/api/tags)
 management API above, every blog also exposes a small **public, unauthenticated** JSON
 API of its own — for building a custom frontend against a blog's published content, or
 wiring up view tracking from a custom theme.
 
 These endpoints aren't nested under `/sites/{siteId}` and take no API key. The site is
 resolved from the request itself, the same way the HTML pages are: by the `Host` header
-for a [managed subdomain](/docs/guides/subdomains), or by `X-Site-Host` /
-`X-Forwarded-Prefix` for [your own domain](/docs/guides/proxy-domains). Call them
+for a [managed subdomain](/docs/en/guides/subdomains), or by `X-Site-Host` /
+`X-Forwarded-Prefix` for [your own domain](/docs/en/guides/proxy-domains). Call them
 *against the blog's own domain*, not `writeinone.com`.
 
 ## List published posts
@@ -17,7 +17,7 @@ for a [managed subdomain](/docs/guides/subdomains), or by `X-Site-Host` /
 GET https://myblog.writeinone.com/en/posts?page=0&size=10&tag=intro&search=hello
 ```
 
-Same filters as the management [list posts](/docs/api/posts#list-posts) endpoint
+Same filters as the management [list posts](/docs/en/api/posts#list-posts) endpoint
 (`page`, `size` capped at 100, `tag`, `search`), scoped to whichever site the domain
 resolves to, and implicitly filtered to `published` posts only.
 

@@ -34,4 +34,4 @@ closes; after it closes, it's open to anyone.
 
 Nothing about a subdomain site is special or locked-in — switch it to a custom domain
 at any time by editing the site and choosing **My own domain** instead. See
-[Your Own Domain](/docs/guides/proxy-domains).
+[Your Own Domain](/docs/en/guides/proxy-domains).

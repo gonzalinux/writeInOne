@@ -4,7 +4,7 @@ WriteInOne exposes an [MCP](https://modelcontextprotocol.io) server at `POST /mc
 agents (Claude Code, Cursor, Codex, etc.) can create posts directly. It's hosted
 alongside the rest of the API — there's nothing separate to install or run.
 
-Authentication is the same [bearer token](/docs/api/authentication) as the REST API. A
+Authentication is the same [bearer token](/docs/en/api/authentication) as the REST API. A
 key inherits whatever access its owner has on a site, same as everywhere else — an MCP
 tool call for a site the key's owner isn't a member of behaves exactly like the REST API
 would: a `404`-equivalent error, not a `403`, so the tool call never reveals whether the
@@ -110,7 +110,7 @@ supports it.
 | `get_post` | Fetch a single post's **live (published)** content by `siteId` + `lang` + `slug` |
 | `list_tags` | List tags for a site |
 | `create_draft` | Create a new draft post (`status: draft`) with one or more language translations |
-| `edit` | Edit an existing post's cover image and/or translation(s) — a translation edit creates a new **draft version** per [post versioning](/docs/api/posts#post-versions) instead of touching live content |
+| `edit` | Edit an existing post's cover image and/or translation(s) — a translation edit creates a new **draft version** per [post versioning](/docs/en/api/posts#post-versions) instead of touching live content |
 | `list_versions` | List the version history (draft and published) for one translation of a post |
 | `publish` | Publish one or more draft versions (one call can cover several languages), making them live — also brings the post itself live on a translation's first publish |
 | `unpublish` | Take a published post down (`status` back to `draft`); its content and version history are untouched |
@@ -167,7 +167,7 @@ are carved out.
 ## Errors
 
 MCP errors use the standard JSON-RPC envelope, not the `{error, details}` shape the rest
-of the [API](/docs/api/errors) uses:
+of the [API](/docs/en/api/errors) uses:
 
 ```json
 { "jsonrpc": "2.0", "id": 1, "error": { "code": -32001, "message": "Site with id 42 not found" } }

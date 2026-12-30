@@ -1,6 +1,7 @@
 package com.gonzalinux.common
 
 import org.springframework.core.io.ClassPathResource
+import org.springframework.stereotype.Component
 import tools.jackson.databind.ObjectMapper
 import tools.jackson.module.kotlin.readValue
 
@@ -24,3 +25,21 @@ abstract class I18nStrings(objectMapper: ObjectMapper, file: String) {
         const val DEFAULT_LANG = "en"
     }
 }
+
+/**
+ * UI strings for the public blog. Templates receive the current language's map as `t` (`${t['search']}`);
+ * `layout :: head` also exposes it to page scripts as `window.BLOG_T`.
+ */
+@Component
+class BlogStrings(objectMapper: ObjectMapper) : I18nStrings(objectMapper, "i18n/blog.json")
+
+/**
+ * UI strings for the console. Templates receive the current language's map as `t` (`${t['auth.logIn']}`);
+ * `fragments/admin :: head` also exposes it to page scripts as `window.ADMIN_T`.
+ */
+@Component
+class AdminStrings(objectMapper: ObjectMapper) : I18nStrings(objectMapper, "i18n/admin.json")
+
+/** UI strings around the docs pages, available to the template as `t`. The pages themselves are Markdown files. */
+@Component
+class DocsStrings(objectMapper: ObjectMapper) : I18nStrings(objectMapper, "i18n/docs.json")

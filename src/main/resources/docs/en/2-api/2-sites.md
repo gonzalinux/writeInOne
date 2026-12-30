@@ -1,12 +1,12 @@
 # Sites
 
 A site is the top-level object you own — a single blog, with its own domain, languages,
-theme, and nav/footer chrome. See [Subdomains](/docs/guides/subdomains) and
-[Your Own Domain](/docs/guides/proxy-domains) for how `domain` and `prefix` determine
+theme, and nav/footer chrome. See [Subdomains](/docs/en/guides/subdomains) and
+[Your Own Domain](/docs/en/guides/proxy-domains) for how `domain` and `prefix` determine
 where a site is actually reachable.
 
 Every endpoint below requires the `Authorization: Bearer <key>` header (see
-[Authentication](/docs/api/authentication)) and only ever operates on sites the key's
+[Authentication](/docs/en/api/authentication)) and only ever operates on sites the key's
 owner has access to.
 
 ## Create a site
@@ -27,7 +27,7 @@ POST /sites
 
 `domain` without dots is treated as a subdomain label (`my-blog.writeinone.com`) and the
 site is created `VERIFIED` immediately. A full domain (containing a dot) is treated as a
-custom domain and starts out `NOT_VERIFIED` — see [Your Own Domain](/docs/guides/proxy-domains).
+custom domain and starts out `NOT_VERIFIED` — see [Your Own Domain](/docs/en/guides/proxy-domains).
 
 `availableThemes` is any of `LIGHT`, `DARK`; `languages` is any of `ENGLISH`, `SPANISH`.
 Both default to a single-item list (`LIGHT`, `ENGLISH`) if omitted.
@@ -71,9 +71,9 @@ All fields are optional — only send what changes; omitted fields are left unto
 
 Set `requestVerification: true` when moving to a custom domain, or to force
 re-verification of one that's already set, to kick off DNS/proxy verification (see
-[Your Own Domain](/docs/guides/proxy-domains)). Changing `domain` on a subdomain site
+[Your Own Domain](/docs/en/guides/proxy-domains)). Changing `domain` on a subdomain site
 parks the old label in a reservation for other users (see
-[Subdomains](/docs/guides/subdomains)).
+[Subdomains](/docs/en/guides/subdomains)).
 
 `prefix` only applies to custom domains — it's forced back to `""` for managed
 subdomains regardless of what you send. Must match
@@ -95,9 +95,8 @@ GET /sites/subdomain             # rules: min/max length, base domain
 GET /sites/subdomain?name=foo    # whether "foo" is available
 ```
 
-Always returns `200`, even when unavailable — see
-[Subdomains](/docs/guides/subdomains#checking-availability-first) for the response
-shape. Useful for validating a label client-side before calling `POST /sites` or
+Always returns `200`, even when unavailable: `available` is then `false` and `reason` says
+why. See the [label rules](/docs/en/guides/subdomains#label-rules). Useful for validating a label client-side before calling `POST /sites` or
 `PATCH /sites/{id}`.
 
 ## The `Site` object
@@ -158,4 +157,4 @@ belongs in `customCss` (max 25,000 characters) or `stylesUrl`.
 | 409    | `SUBDOMAIN_NOT_ALLOWED` | label fails length/charset rules or is reserved                              |
 | 409    | `SUBDOMAIN_HELD`        | label is inside another user's reservation window                            |
 
-See [Errors](/docs/api/errors) for the response envelope and the full list of codes.
+See [Errors](/docs/en/api/errors) for the response envelope and the full list of codes.

@@ -1,6 +1,7 @@
 package com.gonzalinux.api
 
 import com.gonzalinux.blogs.BlogService
+import com.gonzalinux.common.AdminStrings
 import com.gonzalinux.common.I18nStrings
 import com.gonzalinux.common.RequestContextHolder.getUserId
 import com.gonzalinux.domain.Languages
@@ -12,7 +13,7 @@ import org.springframework.web.reactive.function.server.ServerRequest
 import org.springframework.web.reactive.function.server.ServerResponse
 import org.springframework.web.util.UriUtils
 import reactor.core.publisher.Mono
-import com.gonzalinux.blogs.BlogStrings
+import com.gonzalinux.common.BlogStrings
 import java.time.Duration
 import java.util.Locale
 

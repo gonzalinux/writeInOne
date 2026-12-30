@@ -2,7 +2,7 @@
 
 Tags are per-site labels attached to posts. There's no dedicated create endpoint —
 tags come into existence the first time you reference a name in
-[`POST` or `PUT /sites/{siteId}/posts/...`](/docs/api/posts): an unknown name is
+[`POST` or `PUT /sites/{siteId}/posts/...`](/docs/en/api/posts): an unknown name is
 created automatically, an existing one is reused.
 
 ## List tags
@@ -35,4 +35,4 @@ even if `tagId` doesn't exist — it's a no-op in that case, not a `404`.
 |--------|------------------|---------------------------------------------------|
 | 404    | `SITE_NOT_FOUND` | site doesn't exist or you don't have access to it |
 
-See [Errors](/docs/api/errors) for the response envelope and the full list of codes.
+See [Errors](/docs/en/api/errors) for the response envelope and the full list of codes.

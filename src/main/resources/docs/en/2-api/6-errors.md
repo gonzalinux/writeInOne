@@ -1,7 +1,7 @@
 # Errors
 
-Every error response — across [Sites](/docs/api/sites), [Posts](/docs/api/posts),
-[Tags](/docs/api/tags), and the [Public Blog API](/docs/api/public-blog) — uses the
+Every error response — across [Sites](/docs/en/api/sites), [Posts](/docs/en/api/posts),
+[Tags](/docs/en/api/tags), and the [Public Blog API](/docs/en/api/public-blog) — uses the
 same envelope:
 
 ```json
@@ -33,9 +33,9 @@ wording isn't guaranteed to stay stable between releases.
 | 409    | `SLUG_ALREADY_EXISTS`   | a post translation's slug collides with an existing one in the same site+language |
 | 500    | `INTERNAL_SERVER_ERROR` | unhandled server error — safe to retry, report if persistent                      |
 
-The [Public Blog API](/docs/api/public-blog) is unauthenticated, so it never returns
+The [Public Blog API](/docs/en/api/public-blog) is unauthenticated, so it never returns
 `401` — a domain that doesn't resolve to any site, or a slug with no published match,
 comes back as a plain `404` instead.
 
-The [MCP server](/docs/api/mcp) is the one exception to this envelope — it returns
+The [MCP server](/docs/en/api/mcp) is the one exception to this envelope — it returns
 standard JSON-RPC errors instead, since that's the format MCP clients expect.

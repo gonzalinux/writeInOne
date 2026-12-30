@@ -1,25 +1,31 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<html xmlns:th="http://www.thymeleaf.org" lang="en" th:lang="${lang}">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title th:text="${page.title + ' — WriteInOne Docs'}">Docs</title>
+  <title th:text="${page.title + ' — WriteInOne ' + t['docs']}">Docs</title>
   <link rel="icon" type="image/x-icon" href="/img/favicon.ico"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png"/>
   <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png"/>
 
   <!-- Canonical -->
-  <link rel="canonical" th:href="'https://writeinone.com/docs/' + ${page.slug}"/>
+  <link rel="canonical" th:href="'https://writeinone.com/docs/' + ${lang} + '/' + ${page.slug}"/>
+
+  <!-- Translations -->
+  <link rel="alternate" hreflang="en" th:href="'https://writeinone.com/docs/en/' + ${page.slug}"/>
+  <link rel="alternate" hreflang="es" th:href="'https://writeinone.com/docs/es/' + ${page.slug}"/>
+  <link rel="alternate" hreflang="x-default" th:href="'https://writeinone.com/docs/en/' + ${page.slug}"/>
 
   <!-- Primary meta -->
   <meta th:if="${page.description != null}" name="description" th:content="${page.description}"/>
 
   <!-- Open Graph -->
   <meta property="og:type" content="article"/>
-  <meta property="og:site_name" content="WriteInOne Docs"/>
+  <meta property="og:site_name" th:content="'WriteInOne ' + ${t['docs']}"/>
+  <meta property="og:locale" th:content="${t['locale']}"/>
   <meta property="og:title" th:content="${page.title}"/>
   <meta property="og:description" th:if="${page.description != null}" th:content="${page.description}"/>
-  <meta property="og:url" th:content="'https://writeinone.com/docs/' + ${page.slug}"/>
+  <meta property="og:url" th:content="'https://writeinone.com/docs/' + ${lang} + '/' + ${page.slug}"/>
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary"/>
@@ -35,14 +41,20 @@
 <body>
 <div class="docs-layout">
   <aside class="docs-sidebar">
-    <a class="docs-sidebar__brand" href="/docs">WriteInOne Docs</a>
+    <div class="docs-sidebar__top">
+      <a class="docs-sidebar__brand" href="/" th:href="${t['home']}">
+        <img src="/img/logoWriteInOneGrey.png" alt="" class="docs-sidebar__logo" width="28" height="28"/>
+        WriteInOne
+      </a>
+      <a class="docs-sidebar__docs" th:href="'/docs/' + ${lang}" th:text="${t['docs']}">Docs</a>
+    </div>
     <nav>
       <div class="docs-group" th:each="group : ${groups}">
         <details th:open="${group.name == page.group}">
-          <summary th:text="${group.label}">Group</summary>
+          <summary th:text="${t['group.' + group.name] ?: group.label}">Group</summary>
           <ul>
             <li th:each="p : ${group.pages}">
-              <a th:href="'/docs/' + ${p.slug}"
+              <a th:href="'/docs/' + ${lang} + '/' + ${p.slug}"
                  th:text="${p.title}"
                  th:classappend="${p.slug == activeSlug} ? 'docs-nav-link--active' : ''"
                  class="docs-nav-link">Page</a>
@@ -55,12 +67,15 @@
 
   <main class="docs-main">
     <div class="docs-toolbar">
-      <button id="themeBtn" class="docs-btn docs-btn--icon" onclick="toggleTheme()" aria-label="Toggle theme">
+      <button id="themeBtn" class="docs-btn docs-btn--icon" onclick="toggleTheme()" aria-label="Toggle theme"
+              th:aria-label="${t['toggleTheme']}">
         <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
         <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </button>
-      <button id="docsViewToggle" class="docs-btn" type="button">View as Markdown</button>
-      <button id="docsCopyBtn" class="docs-btn" type="button">Copy for AI</button>
+      <a class="docs-btn" th:href="'/docs/' + ${t['otherLang']} + '/' + ${page.slug}" th:hreflang="${t['otherLang']}"
+         th:lang="${t['otherLang']}" th:text="${t['switchLang']}">Español</a>
+      <button id="docsViewToggle" class="docs-btn" type="button" th:text="${t['viewMarkdown']}">View as Markdown</button>
+      <button id="docsCopyBtn" class="docs-btn" type="button" th:text="${t['copyForAi']}">Copy for AI</button>
     </div>
 
     <div id="docsRendered" class="docs-content" th:utext="${page.renderedHtml}">Content</div>
@@ -68,7 +83,8 @@
   </main>
 </div>
 
-<script>
+<script th:inline="javascript">
+  const copiedLabel = /*[[${t['copied']}]]*/ 'Copied!';
   const toggleBtn = document.getElementById('docsViewToggle');
   const copyBtn = document.getElementById('docsCopyBtn');
   const raw = document.getElementById('docsRaw');
@@ -81,7 +97,7 @@
     const text = raw.querySelector('code').textContent;
     navigator.clipboard.writeText(text).then(() => {
       const original = copyBtn.textContent;
-      copyBtn.textContent = 'Copied!';
+      copyBtn.textContent = copiedLabel;
       copyBtn.classList.add('docs-btn--copied');
       setTimeout(() => {
         copyBtn.textContent = original;

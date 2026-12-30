@@ -7,6 +7,7 @@ import com.gonzalinux.domain.post.PostRepository
 import com.gonzalinux.domain.post.SitemapEntry
 import com.gonzalinux.domain.site.SiteRepository
 import com.gonzalinux.domain.tag.TagRepository
+import com.gonzalinux.utils.Utils
 import com.vladsch.flexmark.html.HtmlRenderer
 import com.vladsch.flexmark.parser.Parser
 import io.micrometer.core.instrument.MeterRegistry
@@ -17,7 +18,6 @@ import reactor.core.publisher.Flux
 import reactor.core.publisher.Mono
 import reactor.kotlin.core.util.function.component1
 import reactor.kotlin.core.util.function.component2
-import java.text.Normalizer
 import kotlin.math.ceil
 
 
@@ -125,14 +125,7 @@ class BlogService(
         val doc = Jsoup.parseBodyFragment(Jsoup.clean(mdRenderer.render(mdParser.parse(markdown)), safelist))
         doc.outputSettings().prettyPrint(false)
         val body = doc.body()
-        val used = mutableSetOf<String>()
-        body.select("h2, h3").forEach { h ->
-            val base = slugify(h.text()).ifEmpty { "section" }
-            var id = base
-            var n = 2
-            while (!used.add(id)) id = "$base-${n++}"
-            h.attr("id", id)
-        }
+        Utils.addHeadingIds(body)
         body.select("img").forEach { it.attr("loading", "lazy").attr("decoding", "async") }
         return body.html()
     }
@@ -146,13 +139,6 @@ class BlogService(
         val words = Jsoup.parseBodyFragment(html).text().split(Regex("\\s+")).count { it.isNotBlank() }
         return maxOf(1, ceil(words / WORDS_PER_MINUTE).toInt())
     }
-
-    private fun slugify(text: String): String =
-        Normalizer.normalize(text, Normalizer.Form.NFD)
-            .replace(Regex("\\p{M}+"), "")
-            .lowercase()
-            .replace(Regex("[^a-z0-9]+"), "-")
-            .trim('-')
 
     private fun extractCodeLanguages(html: String): List<String> =
         Jsoup.parse(html).select("code[class]")
