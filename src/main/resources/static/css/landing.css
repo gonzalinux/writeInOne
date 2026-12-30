@@ -1,8 +1,6 @@
-@import 'common.css';
-
 /* ============================================================
    WriteInOne — landing / home page stylesheet
-   Used by landing.html and home.html
+   Used by landing.html and home.html (load common.css first)
    ============================================================ */
 
 body {
